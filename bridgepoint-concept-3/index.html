@@ -107,10 +107,12 @@
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
     }
     .brand-link img {
-      height: 29px;
+      height: 22px;
       width: auto;
       display: block;
       mix-blend-mode: lighten;
+      max-width: 152px;
+      object-fit: contain;
     }
     .nav-chapters {
       display: none;
@@ -124,12 +126,12 @@
     .nav-cta {
       display: inline-flex;
       align-items: center;
-      padding: 9px 16px;
+      padding: 8px 13px;
       border-radius: var(--radius-pill);
       background: linear-gradient(135deg, var(--mint), var(--teal));
       color: #061311;
       font-weight: 800;
-      font-size: 0.84rem;
+      font-size: 0.78rem;
       white-space: nowrap;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
@@ -139,7 +141,7 @@
     }
     @media (min-width: 820px) {
       .nav-chapters { display: flex; }
-      .brand-link img { height: 33px; }
+      .brand-link img { height: 30px; max-width: none; }
     }
 
     /* Chapter 01 — Full-Screen Glowing Horizon Arc Hero */
@@ -573,7 +575,7 @@
     }
     .footer-brand img {
       width: 34px;
-      height: 34px;
+      height: 30px; max-width: none;
       border-radius: 8px;
       mix-blend-mode: lighten;
     }
