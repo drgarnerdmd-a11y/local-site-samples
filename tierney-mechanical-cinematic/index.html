@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><circle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%23ff8a3d%22/></svg>">
+<meta name="theme-color" content="#05070c">
+<title>Tierney Mechanical LLC | Heating &amp; cooling · Eastern Washington</title>
+<meta name="description" content="Tierney Mechanical LLC: local licensed HVAC contractor serving eastern Washington for residential heating and cooling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#05070c;--bg2:#080b13;--ink:#f3f6fb;--muted:#a9b4c6;--line:rgba(255,255,255,.09);
+  --warm:#ff8a3d;--warm2:#ffb46b;--cool:#5fd3ff;--ice:#bfe9ff;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img,svg,canvas{display:block;max-width:100%}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:#fff;color:#000;padding:10px 16px;border-radius:999px;z-index:100;font-weight:600}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--cool);outline-offset:3px;border-radius:6px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;padding:14px 0;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(5,7,12,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:-.01em;font-size:1rem}
+.brand .mark{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 8%,var(--warm2) 20%,var(--warm) 40%,#2b6f9c 75%,#0c1a2c 100%);box-shadow:0 0 18px rgba(255,138,61,.45)}
+.links{display:none;gap:6px;padding:6px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03)}
+.links a{text-decoration:none;font-size:.9rem;font-weight:500;color:var(--muted);padding:7px 16px;border-radius:999px;transition:color .2s,background .2s}
+.links a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;text-decoration:none;font-weight:600;white-space:nowrap;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+.pill:hover{transform:translateY(-1px)}
+.pill.sm{padding:9px 18px;font-size:.88rem;background:#fff;color:#07090f}
+.pill.lg{padding:16px 30px;font-size:1.02rem}
+.pill.primary{background:#fff;color:#07090f;box-shadow:0 10px 40px rgba(255,255,255,.14)}
+.pill.ghost{border:1px solid rgba(255,255,255,.2);color:#fff;background:rgba(255,255,255,.03)}
+.pill.ghost:hover{border-color:rgba(255,255,255,.45)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.stage{position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(120% 70% at 50% 118%, rgba(255,138,61,.55) 0%, rgba(255,110,50,.22) 28%, rgba(255,90,40,0) 55%),
+  radial-gradient(80% 55% at 78% 30%, rgba(70,170,230,.22) 0%, rgba(70,170,230,0) 60%),
+  linear-gradient(180deg,#04060b 0%,#070a12 55%,#0a0d16 100%)}
+.stage::after{content:"";position:absolute;left:50%;bottom:-34%;width:160%;aspect-ratio:2/1;transform:translateX(-50%);border-radius:50%;
+  border-top:1.5px solid rgba(255,190,130,.75);box-shadow:0 -18px 60px rgba(255,140,60,.35),0 -2px 14px rgba(255,190,130,.5),inset 0 40px 80px rgba(255,120,50,.12);
+  background:radial-gradient(60% 40% at 50% 0%,rgba(255,150,80,.16),transparent 70%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.4s ease}
+#gl.on{opacity:1}
+.fallback{position:absolute;inset:0;display:grid;place-items:center;transition:opacity 1s}
+.fallback svg{width:min(78vw,460px);height:auto;transform:translate(12%,-62%);opacity:.75}
+.fallback.hide{opacity:0}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(5,7,12,.5) 0%,rgba(5,7,12,0) 18%,rgba(5,7,12,.25) 40%,rgba(5,7,12,.82) 54%,rgba(5,7,12,.94) 66%,var(--bg) 100%)}
+.hero .wrap{position:relative;z-index:2;padding-top:120px;padding-bottom:64px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ice)}
+.eyebrow::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,var(--warm),var(--cool))}
+h1{font-weight:700;letter-spacing:-.045em;line-height:.98;font-size:clamp(3rem,12.5vw,7.2rem);margin:18px 0 18px;max-width:12ch}
+h1 .g{background:linear-gradient(100deg,#fff 0%,#fff 40%,var(--warm2) 70%,var(--cool) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#c9d2e0;font-size:clamp(1rem,2.2vw,1.2rem);max-width:36ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.scrollhint{display:none}
+
+@media (min-width:900px){
+  .hero{align-items:center}
+  .hero .wrap{padding-top:90px;padding-bottom:40px}
+  .hero::before{background:linear-gradient(90deg,rgba(5,7,12,.85) 0%,rgba(5,7,12,.45) 38%,rgba(5,7,12,0) 62%),linear-gradient(180deg,rgba(5,7,12,0) 70%,var(--bg) 100%)}
+  .fallback svg{transform:translate(28%,4%);width:min(60vw,760px)}
+  h1{max-width:9ch}
+  .links{display:flex}
+}
+
+/* sections */
+section{position:relative;padding:96px 0}
+.kicker{font-size:.76rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--warm2)}
+h2{font-weight:700;letter-spacing:-.035em;line-height:1.04;font-size:clamp(2.1rem,6vw,4rem);margin:14px 0 0;max-width:16ch}
+.services{border-top:1px solid var(--line)}
+.svc{list-style:none;margin-top:56px;display:grid;gap:0}
+.svc li{display:grid;grid-template-columns:44px 1fr;gap:8px 14px;padding:26px 0;border-top:1px solid var(--line);align-items:start}
+.svc p{grid-column:2}
+.svc li:last-child{border-bottom:1px solid var(--line)}
+.svc .n{font-size:.85rem;font-weight:600;color:var(--muted);padding-top:8px;letter-spacing:.1em;grid-row:1 / span 2}
+.svc h3{font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.svc p{color:var(--muted);margin-top:6px;font-size:1.02rem}
+.svc .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:12px;vertical-align:middle}
+.warm .dot{background:var(--warm);box-shadow:0 0 16px var(--warm)}
+.cool .dot{background:var(--cool);box-shadow:0 0 16px var(--cool)}
+.both .dot{background:linear-gradient(135deg,var(--warm),var(--cool));box-shadow:0 0 16px rgba(150,180,220,.8)}
+@media (min-width:900px){
+  .svc li{grid-template-columns:80px 1fr 1.1fr;align-items:center;padding:36px 0}
+  .svc .n{grid-row:auto}
+  .svc p{grid-column:3}
+  .svc p{margin-top:0;font-size:1.1rem}
+}
+.about{background:radial-gradient(70% 80% at 100% 50%,rgba(70,170,230,.10),transparent 70%),var(--bg)}
+.about p.big{font-size:clamp(1.25rem,3vw,1.8rem);line-height:1.4;letter-spacing:-.01em;color:#dbe2ee;max-width:30ch;margin-top:26px}
+.area{display:grid;gap:28px}
+.area .card{border:1px solid var(--line);border-radius:24px;padding:32px;background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.01));position:relative;overflow:hidden}
+.area .card::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(95,211,255,.25),transparent 70%)}
+.area h3{font-size:1.4rem;font-weight:600;letter-spacing:-.01em}
+.area p{color:var(--muted);margin-top:8px}
+@media (min-width:900px){.area{grid-template-columns:1.2fr 1fr;align-items:end}}
+
+.contact{padding:40px 0 110px}
+.contact .panel{position:relative;overflow:hidden;border-radius:32px;border:1px solid var(--line);padding:64px 24px;text-align:center;background:
+  radial-gradient(90% 70% at 50% 120%,rgba(255,138,61,.5),rgba(255,120,50,.12) 40%,transparent 70%),
+  radial-gradient(60% 50% at 50% -10%,rgba(95,211,255,.18),transparent 70%),#070a12}
+.contact h2{margin-inline:auto;max-width:14ch}
+.contact p{color:#c9d2e0;margin-top:18px}
+.contact .cta{justify-content:center}
+.contact .mail{display:inline-block;margin-top:22px;color:var(--ice);text-decoration:none;border-bottom:1px solid rgba(191,233,255,.35);font-size:1.05rem}
+@media (min-width:900px){.contact .panel{padding:110px 40px}}
+
+footer{border-top:1px solid var(--line);padding:34px 0 40px;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
+  .reveal{opacity:1;transform:none}
+  #gl{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>Tierney Mechanical</a>
+    <nav class="links" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#area">Service area</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="pill sm" href="mailto:tierneymech@gmail.com">Email us</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="h1">
+  <div class="stage" aria-hidden="true">
+    <div class="fallback" id="fallback">
+      <svg viewBox="0 0 600 520" role="img" aria-label="Illustration of a house cutaway with glowing heating and cooling lines">
+        <defs>
+          <linearGradient id="fg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb46b"/><stop offset="1" stop-color="#ff7a2e"/></linearGradient>
+          <linearGradient id="fg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5fd3ff"/><stop offset="1" stop-color="#bfe9ff"/></linearGradient>
+          <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <g fill="none" stroke="#9fd0f0" stroke-opacity=".55" stroke-width="2" stroke-linejoin="round">
+          <path d="M120 250 L300 120 L480 250 L480 440 L120 440 Z"/>
+          <path d="M120 250 L480 250"/>
+          <path d="M300 120 L300 250" stroke-opacity=".25"/>
+          <path d="M300 250 L300 440" stroke-opacity=".3"/>
+        </g>
+        <g filter="url(#glow)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
+          <path d="M170 420 L170 300 L250 300 L250 400" stroke="url(#fg1)"/>
+          <path d="M330 420 L330 300 L430 300 L430 400" stroke="url(#fg2)"/>
+        </g>
+        <rect x="150" y="400" width="44" height="36" rx="4" fill="#ff8a3d" opacity=".9"/>
+        <rect x="410" y="400" width="44" height="30" rx="4" fill="#5fd3ff" opacity=".85"/>
+      </svg>
+    </div>
+    <canvas id="gl"></canvas>
+  </div>
+  <div class="wrap">
+    <p class="eyebrow">Heating &amp; cooling · Eastern Washington</p>
+    <h1 id="h1">Comfort, <span class="g">perfectly balanced.</span></h1>
+    <p class="lead">Local licensed HVAC contractor serving eastern Washington for residential heating and cooling.</p>
+    <div class="cta">
+      <a class="pill lg primary" href="mailto:tierneymech@gmail.com">Email us</a>
+      <a class="pill lg ghost" href="#services">See services</a>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services" aria-labelledby="h-svc">
+  <div class="wrap">
+    <p class="kicker reveal">Professional services</p>
+    <h2 id="h-svc" class="reveal">Everything from a filter change to a full system replacement.</h2>
+    <ul class="svc">
+      <li class="reveal warm">
+        <span class="n">01</span>
+        <h3><span class="dot" aria-hidden="true"></span>Furnace</h3>
+        <p>Installation and service. Exceptional service on existing equipment.</p>
+      </li>
+      <li class="reveal cool">
+        <span class="n">02</span>
+        <h3><span class="dot" aria-hidden="true"></span>Air conditioning</h3>
+        <p>Repair and replacement.</p>
+      </li>
+      <li class="reveal both">
+        <span class="n">03</span>
+        <h3><span class="dot" aria-hidden="true"></span>Ductless mini split</h3>
+        <p>Heat pump systems.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="about" aria-labelledby="h-about">
+  <div class="wrap">
+    <p class="kicker reveal">Committed to excellence</p>
+    <h2 id="h-about" class="reveal">No project too big or too small.</h2>
+    <p class="big reveal">Tierney Mechanical LLC handles residential heating and cooling, with satisfaction guaranteed.</p>
+  </div>
+</section>
+
+<section id="area" aria-labelledby="h-area">
+  <div class="wrap area">
+    <div>
+      <p class="kicker reveal">Service area</p>
+      <h2 id="h-area" class="reveal">Serving eastern Washington.</h2>
+    </div>
+    <div class="card reveal">
+      <h3>Residential heating &amp; cooling</h3>
+      <p>Furnace, air conditioning and ductless mini split heat pump systems for homes across eastern Washington.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="h-cta">
+  <div class="wrap">
+    <div class="panel reveal">
+      <p class="kicker">Get in touch</p>
+      <h2 id="h-cta">Ready to get started?</h2>
+      <p>Send us an email today.</p>
+      <div class="cta"><a class="pill lg primary" href="mailto:tierneymech@gmail.com">Email us</a></div>
+      <a class="mail" href="mailto:tierneymech@gmail.com">tierneymech&#64;gmail.com</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Tierney Mechanical LLC</span>
+    <span>Sample site preview made for Tierney Mechanical LLC, not affiliated.</span>
+  </div>
+</footer>
+
+<script type="module">
+const canvas = document.getElementById('gl');
+const fallback = document.getElementById('fallback');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const small = matchMedia('(max-width: 899px)').matches;
+const lowPower = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) || (navigator.deviceMemory && navigator.deviceMemory <= 2);
+
+function webglOK(){
+  try{ const c=document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2')||c.getContext('webgl'))); }catch(e){ return false; }
+}
+
+// nav + reveal
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20), {passive:true});
+if ('IntersectionObserver' in window && !reduce) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+}
+
+if (!reduce && !lowPower && webglOK()) {
+  const start = () => init().catch(err => { console.warn('3D unavailable, showing fallback', err); });
+  if ('requestIdleCallback' in window) requestIdleCallback(start, {timeout: 1500}); else setTimeout(start, 300);
+}
+
+async function init(){
+  const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
+  const renderer = new THREE.WebGLRenderer({canvas, antialias: !small, alpha: true, powerPreference: 'high-performance'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75));
+  renderer.setClearColor(0x000000, 0);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.1;
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x070a12, 0.035);
+  const camera = new THREE.PerspectiveCamera(small ? 42 : 36, 1, 0.1, 100);
+
+  // lights
+  scene.add(new THREE.HemisphereLight(0x9fc8ff, 0x1a0f08, 0.55));
+  const key = new THREE.DirectionalLight(0xdfe9ff, 1.1); key.position.set(-4, 8, 6); scene.add(key);
+  const rim = new THREE.DirectionalLight(0x5fd3ff, 1.4); rim.position.set(6, 3, -5); scene.add(rim);
+  const warmL = new THREE.PointLight(0xff7a2e, 18, 9, 2); warmL.position.set(-1.3, 1.0, 0.6); scene.add(warmL);
+  const coolL = new THREE.PointLight(0x4cc8ff, 16, 9, 2); coolL.position.set(1.9, 1.2, 0.8); scene.add(coolL);
+
+  const root = new THREE.Group(); scene.add(root);
+  const house = new THREE.Group(); root.add(house);
+
+  // materials
+  const wallMat = new THREE.MeshStandardMaterial({color:0x141b2a, roughness:0.55, metalness:0.35, transparent:true, opacity:0.92});
+  const floorMat = new THREE.MeshStandardMaterial({color:0x0e1420, roughness:0.35, metalness:0.6});
+  const roofMat = new THREE.MeshStandardMaterial({color:0x101722, roughness:0.4, metalness:0.5, transparent:true, opacity:0.55, side:THREE.DoubleSide});
+  const edgeMat = new THREE.LineBasicMaterial({color:0xa9dcff, transparent:true, opacity:0.55});
+  const edgeWarm = new THREE.LineBasicMaterial({color:0xffb46b, transparent:true, opacity:0.35});
+
+  const W = 6, D = 4.4, H = 3.0, RH = 1.9; // house width, depth, wall height, roof rise
+
+  function box(w,h,d,mat,x,y,z,edges=true,em=edgeMat){
+    const g = new THREE.BoxGeometry(w,h,d);
+    const m = new THREE.Mesh(g, mat); m.position.set(x,y,z); house.add(m);
+    if (edges){ const l = new THREE.LineSegments(new THREE.EdgesGeometry(g), em); l.position.copy(m.position); house.add(l); }
+    return m;
+  }
+  // slab
+  box(W+0.3, 0.22, D+0.3, floorMat, 0, -0.11, 0);
+  // back wall + side walls (front open = cutaway)
+  box(W, H, 0.12, wallMat, 0, H/2, -D/2);
+  box(0.12, H, D, wallMat, -W/2, H/2, 0);
+  box(0.12, H, D, wallMat, W/2, H/2, 0);
+  // interior divider (partial)
+  box(0.08, H*0.98, D*0.62, wallMat, 0.25, H/2, -D*0.19);
+
+  // roof: two slopes + gable ends
+  const slopeLen = Math.hypot(W/2 + 0.35, RH);
+  const ang = Math.atan2(RH, W/2 + 0.35);
+  for (const s of [-1, 1]) {
+    const g = new THREE.BoxGeometry(slopeLen, 0.08, D + 0.7);
+    const m = new THREE.Mesh(g, roofMat);
+    m.position.set(s * (W/4 + 0.17), H + RH/2, 0);
+    m.rotation.z = -s * ang;
+    house.add(m);
+    const l = new THREE.LineSegments(new THREE.EdgesGeometry(g), edgeMat); l.position.copy(m.position); l.rotation.copy(m.rotation); house.add(l);
+  }
+  // gable triangles at back (solid) and front (wireframe only)
+  const tri = new THREE.Shape(); tri.moveTo(-W/2, 0); tri.lineTo(W/2, 0); tri.lineTo(0, RH); tri.closePath();
+  const triGeo = new THREE.ShapeGeometry(tri);
+  const gableBack = new THREE.Mesh(triGeo, wallMat); gableBack.position.set(0, H, -D/2 + 0.06); house.add(gableBack);
+  const gEdges = new THREE.BufferGeometry().setFromPoints([
+    new THREE.Vector3(-W/2, H, D/2), new THREE.Vector3(0, H+RH, D/2),
+    new THREE.Vector3(0, H+RH, D/2), new THREE.Vector3(W/2, H, D/2)
+  ]);
+  house.add(new THREE.LineSegments(gEdges, edgeMat));
+  // chimney
+  box(0.5, 1.5, 0.5, wallMat, -1.9, H + RH*0.55 + 0.5, -0.9);
+
+  // duct network: warm side (furnace, left) and cool side (AC, right)
+  const seg = small ? 10 : 18;
+  function tube(points, radius, color, emissive, intensity){
+    const curve = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p)), false, 'catmullrom', 0.05);
+    const geo = new THREE.TubeGeometry(curve, small ? 32 : 64, radius, seg, false);
+    const mat = new THREE.MeshStandardMaterial({color, metalness:0.85, roughness:0.28, emissive, emissiveIntensity:intensity});
+    const m = new THREE.Mesh(geo, mat); house.add(m);
+    return {mesh:m, curve};
+  }
+  const metal = 0xb9c4d3;
+  // furnace unit
+  const furnace = box(0.9, 1.35, 0.8, new THREE.MeshStandardMaterial({color:0x2a3140, metalness:0.7, roughness:0.35}), -2.1, 0.68, 0.2, false);
+  const fGlow = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.32), new THREE.MeshBasicMaterial({color:0xff8a3d}));
+  fGlow.position.set(-2.1, 0.45, 0.61); house.add(fGlow);
+  const fEdges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(0.9,1.35,0.8)), edgeWarm); fEdges.position.copy(furnace.position); house.add(fEdges);
+
+  // AC / air handler unit on right
+  const ac = box(1.0, 1.0, 0.8, new THREE.MeshStandardMaterial({color:0x25303f, metalness:0.7, roughness:0.35}), 2.1, 0.5, 0.2, false);
+  for (let i=0;i<4;i++){ const slat = new THREE.Mesh(new THREE.BoxGeometry(0.8,0.03,0.02), new THREE.MeshBasicMaterial({color:0x5fd3ff})); slat.position.set(2.1, 0.28+i*0.15, 0.61); house.add(slat); }
+  const aEdges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1,1,0.8)), new THREE.LineBasicMaterial({color:0x8fe0ff, transparent:true, opacity:0.5})); aEdges.position.copy(ac.position); house.add(aEdges);
+
+  // warm ducts: up from furnace, along ceiling to left rooms, drop to registers
+  const warmTubes = [];
+  warmTubes.push(tube([[-2.1,1.35,0.2],[-2.1,2.35,0.2],[-2.1,2.55,-0.3],[-1.2,2.55,-0.6],[0.0,2.55,-0.6]], 0.17, metal, 0xff6a1f, 0.35));
+  warmTubes.push(tube([[-1.2,2.55,-0.6],[-1.2,2.55,0.8],[-1.2,1.9,1.2]], 0.11, metal, 0xff6a1f, 0.3));
+  warmTubes.push(tube([[0.0,2.55,-0.6],[-0.3,2.55,-1.6],[-0.3,1.4,-1.9]], 0.11, metal, 0xff6a1f, 0.3));
+  // cool lines: from AC up and across right side, with a mini-split style head on the wall
+  const coolTubes = [];
+  coolTubes.push(tube([[2.1,1.0,0.2],[2.1,2.3,0.2],[2.1,2.55,-0.4],[1.2,2.55,-0.6],[0.6,2.55,-0.6]], 0.17, metal, 0x2fb8ff, 0.35));
+  coolTubes.push(tube([[1.2,2.55,-0.6],[1.2,2.55,0.9],[1.2,1.9,1.3]], 0.11, metal, 0x2fb8ff, 0.3));
+  coolTubes.push(tube([[2.1,0.6,-0.25],[2.75,0.6,-0.6],[2.9,1.6,-0.9],[2.9,2.3,-1.2]], 0.06, metal, 0x2fb8ff, 0.5));
+  const head = box(1.1, 0.34, 0.26, new THREE.MeshStandardMaterial({color:0xe8eef6, metalness:0.2, roughness:0.3}), 2.25, 2.35, -D/2 + 0.22, false);
+  const headGlow = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.05), new THREE.MeshBasicMaterial({color:0x7fe0ff}));
+  headGlow.position.set(2.25, 2.2, -D/2 + 0.36); house.add(headGlow);
+
+  // flowing particles inside ducts
+  function flow(tubes, color, count){
+    const pos = new Float32Array(count*3);
+    const data = [];
+    for (let i=0;i<count;i++){ const t = tubes[i % tubes.length]; data.push({curve:t.curve, u:Math.random(), sp:0.08+Math.random()*0.08}); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos,3));
+    const m = new THREE.PointsMaterial({color, size: small ? 0.09 : 0.075, transparent:true, opacity:0.95, blending:THREE.AdditiveBlending, depthWrite:false});
+    const p = new THREE.Points(g, m); house.add(p);
+    return {p, data, g};
+  }
+  const warmFlow = flow(warmTubes, 0xffb46b, small ? 24 : 60);
+  const coolFlow = flow(coolTubes, 0x9fe6ff, small ? 24 : 60);
+  function stepFlow(f, dt){
+    const a = f.g.attributes.position.array;
+    f.data.forEach((d,i) => { d.u = (d.u + d.sp*dt) % 1; if (d.u < 0) d.u += 1; const v = d.curve.getPointAt(d.u); a[i*3]=v.x; a[i*3+1]=v.y; a[i*3+2]=v.z; });
+    f.g.attributes.position.needsUpdate = true;
+  }
+
+  // ground: reflective-looking dark disc with glow rings
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(18, small ? 48 : 96), new THREE.MeshStandardMaterial({color:0x070a11, metalness:0.9, roughness:0.25}));
+  ground.rotation.x = -Math.PI/2; ground.position.y = -0.23; scene.add(ground);
+  function ring(r, color, op){
+    const m = new THREE.Mesh(new THREE.RingGeometry(r, r+0.025, small ? 64 : 128), new THREE.MeshBasicMaterial({color, transparent:true, opacity:op, blending:THREE.AdditiveBlending, depthWrite:false, side:THREE.DoubleSide}));
+    m.rotation.x = -Math.PI/2; m.position.y = -0.215; scene.add(m); return m;
+  }
+  ring(4.3, 0xff9a55, 0.55); ring(5.4, 0x5fd3ff, 0.28); ring(6.9, 0xff9a55, 0.12);
+  // glow sprite texture under the house
+  const gc = document.createElement('canvas'); gc.width = gc.height = 256;
+  const gx = gc.getContext('2d'); const grd = gx.createRadialGradient(128,128,0,128,128,128);
+  grd.addColorStop(0,'rgba(255,150,80,0.55)'); grd.addColorStop(0.45,'rgba(255,110,50,0.18)'); grd.addColorStop(1,'rgba(0,0,0,0)');
+  gx.fillStyle = grd; gx.fillRect(0,0,256,256);
+  const glowTex = new THREE.CanvasTexture(gc);
+  const under = new THREE.Mesh(new THREE.PlaneGeometry(14,14), new THREE.MeshBasicMaterial({map:glowTex, transparent:true, blending:THREE.AdditiveBlending, depthWrite:false}));
+  under.rotation.x = -Math.PI/2; under.position.y = -0.2; scene.add(under);
+
+  // ambient floating dust
+  const dustN = small ? 60 : 160;
+  const dp = new Float32Array(dustN*3);
+  for (let i=0;i<dustN;i++){ dp[i*3]=(Math.random()-0.5)*16; dp[i*3+1]=Math.random()*7-0.2; dp[i*3+2]=(Math.random()-0.5)*12; }
+  const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(dp,3));
+  const dust = new THREE.Points(dg, new THREE.PointsMaterial({color:0xbcd8ff, size:0.035, transparent:true, opacity:0.55, blending:THREE.AdditiveBlending, depthWrite:false}));
+  scene.add(dust);
+
+  house.position.y = 0;
+
+  function resize(){
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+    // layout: desktop house right of text; mobile house upper area
+    if (w < 900) { root.position.set(0.15, 0, 0); root.scale.setScalar(0.5); camera.setViewOffset(w, h, 0, h*0.25, w, h); }
+    else { camera.clearViewOffset(); root.position.set(2.9, -1.15, 0); root.scale.setScalar(0.86); }
+  }
+  resize(); addEventListener('resize', resize);
+
+  // visibility / pause
+  let visible = true, running = false, raf = 0;
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; sync(); }, {threshold:0.01}).observe(canvas.closest('.hero'));
+  document.addEventListener('visibilitychange', sync);
+  function sync(){ const should = visible && !document.hidden; if (should && !running){ running = true; last = performance.now(); raf = requestAnimationFrame(tick);} else if (!should && running){ running = false; cancelAnimationFrame(raf);} }
+
+  const clock = new THREE.Clock(); let last = performance.now(); let t = 0;
+  let mx = 0, my = 0, px = 0, py = 0;
+  if (!small) addEventListener('pointermove', e => { mx = (e.clientX / innerWidth - 0.5); my = (e.clientY / innerHeight - 0.5); }, {passive:true});
+  let shown = false;
+
+  function tick(now){
+    if (!running) return;
+    const dt = Math.max(0, Math.min((now - last)/1000, 0.05)); last = now; t += dt;
+    const heroH = canvas.clientHeight || innerHeight;
+    const sp = Math.min(Math.max(scrollY / heroH, 0), 1.2); // scroll progress through hero
+
+    house.rotation.y = -0.55 + Math.sin(t*0.18)*0.12 + sp*0.9;
+    house.rotation.x = sp*0.12;
+    root.position.y += 0; 
+    const baseY = canvas.clientWidth < 900 ? 0 : -1.15;
+    root.position.y = baseY + sp*1.4;
+
+    px += (mx - px)*0.04; py += (my - py)*0.04;
+    const dist = canvas.clientWidth < 900 ? 13.5 : 13.2;
+    camera.position.set(Math.sin(t*0.12)*0.5 + px*1.2, 3.0 + Math.sin(t*0.2)*0.15 - py*0.8 + sp*1.2, dist);
+    camera.lookAt(0, 1.9, 0);
+
+    warmL.intensity = 16 + Math.sin(t*1.7)*3;
+    coolL.intensity = 14 + Math.sin(t*1.3 + 1)*3;
+    stepFlow(warmFlow, dt); stepFlow(coolFlow, dt);
+    dust.rotation.y = t*0.02;
+
+    renderer.render(scene, camera);
+    if (!shown){ shown = true; canvas.classList.add('on'); fallback.classList.add('hide'); }
+    raf = requestAnimationFrame(tick);
+  }
+  sync();
+}
+</script>
+</body>
+</html>
