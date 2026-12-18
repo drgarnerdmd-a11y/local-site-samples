@@ -901,10 +901,10 @@
       scene.fog = new THREE.FogExp2(0x0A0F0E, 0.042);
 
       const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-      camera.position.set(0.4, 1.15, isMobile ? 12.8 : 9.4);
+      camera.position.set(0.4, 1.15, isMobile ? 15.2 : 9.4);
 
       const bridgeGroup = new THREE.Group();
-      bridgeGroup.position.set(isMobile ? -0.35 : 0.65, isMobile ? 1.55 : 0.72, 0);
+      bridgeGroup.position.set(isMobile ? -0.45 : 0.65, isMobile ? 2.25 : 0.72, 0);
       bridgeGroup.rotation.y = -0.22;
       bridgeGroup.rotation.x = 0.09;
       scene.add(bridgeGroup);
@@ -1110,11 +1110,11 @@
         elapsed += dt;
 
         // Slow camera drift + scroll-linked orbit
-        const baseZ = isMobile ? 12.8 : 9.4;
+        const baseZ = isMobile ? 15.2 : 9.4;
         camera.position.x = 0.4 + Math.sin(elapsed * 0.28) * 0.45 + pointerX * 0.35 + scrollProgress * 1.1;
         camera.position.y = 1.15 + Math.cos(elapsed * 0.22) * 0.22 - pointerY * 0.22 - scrollProgress * 0.6;
         camera.position.z = baseZ - scrollProgress * 1.4;
-        camera.lookAt(isMobile ? -0.1 : 0.6, isMobile ? 0.55 : 0.25, 0);
+        camera.lookAt(isMobile ? -0.1 : 0.6, isMobile ? 0.85 : 0.25, 0);
 
         // Beacon subtle breath
         const pulseScale = 2.6 + Math.sin(elapsed * 2.4) * 0.35;
