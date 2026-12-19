@@ -1054,6 +1054,12 @@
           const max = document.documentElement.scrollHeight - window.innerHeight;
           scrollNorm = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
         }
+        const qsScroll = parseFloat(new URLSearchParams(window.location.search).get('scroll') || '');
+        if (!Number.isNaN(qsScroll) && qsScroll > 0 && qsScroll <= 1) {
+          const max0 = document.documentElement.scrollHeight - window.innerHeight;
+          window.scrollTo({ top: Math.round(max0 * qsScroll), behavior: 'instant' });
+          document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+        }
         window.addEventListener('scroll', readScroll, { passive: true });
         readScroll();
         let smoothScroll = scrollNorm;
@@ -1081,7 +1087,7 @@
             lerp(k0.pos[2], k1.pos[2], frac)
           );
           camera.lookAt(
-            lerp(k0.look[0], k1.look[0], frac),
+            window.innerWidth < 820 ? 0 : lerp(k0.look[0], k1.look[0], frac),
             lerp(k0.look[1], k1.look[1], frac),
             lerp(k0.look[2], k1.look[2], frac)
           );
