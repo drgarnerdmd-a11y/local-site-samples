@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Bridgepoint Solutions — Concept 3 Cinematic V3: Morphing Light-Stream</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #060a09;
+      --bg-elev: #0a0f0e;
+      --mint: #3ddbb4;
+      --teal: #00a3c4;
+      --text: #f3f7f6;
+      --muted: #9eb0ac;
+      --dim: #6c7f7b;
+      --glass: rgba(10, 15, 14, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --glass-hover: rgba(61, 219, 180, 0.28);
+      --margin: clamp(20px, 4vw, 44px);
+      --stack: 16px;
+      --radius: 24px;
+      --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --step-1: clamp(1.2rem, 1.05rem + 0.65vw, 1.55rem);
+      --step-2: clamp(1.85rem, 1.35rem + 2.4vw, 3.25rem);
+      --step-3: clamp(2.45rem, 1.55rem + 4.3vw, 5.15rem);
+      --label: clamp(0.68rem, 0.64rem + 0.15vw, 0.78rem);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: var(--step-0);
+      line-height: 1.6;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--mint);
+      outline-offset: 3px;
+      border-radius: 8px;
+    }
+
+    /* Fixed 3D Cinematic Stage */
+    .stage-fixed {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(68% 52% at 65% 48%, rgba(0, 163, 196, 0.16), transparent 68%),
+        radial-gradient(50% 42% at 30% 80%, rgba(61, 219, 180, 0.09), transparent 70%),
+        linear-gradient(180deg, #050808 0%, #070d0c 52%, #050808 100%);
+    }
+    #bridge-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .horizon-glow {
+      position: absolute;
+      left: 50%;
+      bottom: -24vh;
+      width: 140vw;
+      height: 48vh;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 50% 0%, rgba(61, 219, 180, 0.14), rgba(0, 163, 196, 0.05) 45%, transparent 72%);
+      border-top: 1px solid rgba(61, 219, 180, 0.16);
+      filter: blur(2px);
+      opacity: 0.7;
+    }
+    .stage-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(6, 10, 9, 0.78) 0%, rgba(6, 10, 9, 0.34) 48%, rgba(6, 10, 9, 0.16) 100%),
+        linear-gradient(180deg, rgba(6, 10, 9, 0.45) 0%, transparent 24%, transparent 76%, rgba(6, 10, 9, 0.88) 100%);
+    }
+    .fallback-svg {
+      display: none;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.88;
+    }
+    body.use-static-fallback #bridge-canvas { display: none; }
+    body.use-static-fallback .fallback-svg { display: block; }
+
+    /* Scroll progress hairline */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--teal), var(--mint));
+      box-shadow: 0 0 12px rgba(61, 219, 180, 0.65);
+    }
+
+    /* Quiet Floating Pill Navigation */
+    .nav-wrap {
+      position: fixed;
+      top: clamp(12px, 2vw, 22px);
+      left: 0;
+      right: 0;
+      z-index: 50;
+      padding: 0 var(--margin);
+      pointer-events: none;
+    }
+    .nav {
+      pointer-events: auto;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 10px 8px 16px;
+      border-radius: 999px;
+      background: rgba(10, 15, 14, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.75);
+    }
+    .brand-link {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+    .brand-link img {
+      height: 26px;
+      width: auto;
+      max-width: 168px;
+      display: block;
+      object-fit: contain;
+      mix-blend-mode: lighten;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+    .nav-links a {
+      font-size: var(--label);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      font-weight: 500;
+      transition: color 220ms ease;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--mint); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--mint), var(--teal));
+      color: #05110e;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 220ms ease, box-shadow 220ms ease;
+    }
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px -8px rgba(61, 219, 180, 0.6);
+    }
+
+    /* Corner Micro-Labels */
+    .micro-label {
+      font-size: var(--label);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .micro-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 10px var(--mint);
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    /* Main Content Layer */
+    .page-layer { position: relative; z-index: 10; }
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 var(--margin);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(104px, 14vh, 142px) var(--margin) clamp(26px, 4vh, 42px);
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+    .hero-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero-main {
+      max-width: 650px;
+      margin: auto 0;
+      padding: clamp(28px, 6vh, 64px) 0;
+    }
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(10, 15, 14, 0.64);
+      border: 1px solid rgba(61, 219, 180, 0.24);
+      backdrop-filter: blur(12px);
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: var(--step-3);
+      font-weight: 300;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      margin-bottom: 24px;
+    }
+    h1 .grad {
+      font-weight: 500;
+      background: linear-gradient(110deg, #ffffff 10%, var(--mint) 55%, var(--teal) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-sub {
+      font-size: clamp(1.02rem, 0.96rem + 0.32vw, 1.2rem);
+      color: #c8d6d3;
+      max-width: 54ch;
+      margin-bottom: 34px;
+      font-weight: 400;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+    .btn-primary, .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 26px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: transform 240ms var(--ease-out), box-shadow 240ms var(--ease-out), border-color 240ms ease, background 240ms ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--mint), var(--teal));
+      color: #04120f;
+      box-shadow: 0 18px 42px -16px rgba(61, 219, 180, 0.55);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 24px 48px -14px rgba(61, 219, 180, 0.72);
+    }
+    .btn-ghost {
+      background: rgba(10, 15, 14, 0.56);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+    }
+    .btn-ghost:hover {
+      border-color: rgba(61, 219, 180, 0.55);
+      background: rgba(61, 219, 180, 0.08);
+      transform: translateY(-2px);
+    }
+    .hero-bottom-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: var(--label);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--mint);
+    }
+
+    /* Chapters */
+    .chapter {
+      padding: clamp(84px, 12vh, 138px) 0;
+      position: relative;
+    }
+    .chapter-head {
+      max-width: 720px;
+      margin-bottom: clamp(36px, 5vh, 56px);
+    }
+    .chapter-label {
+      display: inline-block;
+      font-size: var(--label);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--mint);
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+    .story-headline {
+      font-size: var(--step-2);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+    .story-lead {
+      color: var(--muted);
+      font-size: clamp(1rem, 0.96rem + 0.25vw, 1.14rem);
+      max-width: 58ch;
+    }
+
+    /* Chapter 01: Problem rows */
+    .problem-stack {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--stack);
+    }
+    .glass-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: clamp(24px, 3vw, 34px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.68);
+      transition: border-color 280ms ease, transform 360ms var(--ease-out), background 280ms ease;
+    }
+    .glass-card:hover {
+      border-color: var(--glass-hover);
+      background: rgba(12, 20, 19, 0.72);
+      transform: translateY(-4px);
+    }
+    .row-idx {
+      display: inline-block;
+      font-size: var(--label);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--teal);
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+    .glass-card h3 {
+      font-size: var(--step-1);
+      font-weight: 500;
+      line-height: 1.22;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+    .glass-card p {
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    /* Chapter 02: Services 2x2 */
+    .service-showcase {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--stack);
+    }
+    .showcase-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .showcase-num {
+      font-size: var(--label);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--mint);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+    .showcase-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--mint);
+      transition: gap 220ms ease, color 220ms ease;
+    }
+    .showcase-link:hover { gap: 13px; color: #ffffff; }
+
+    /* Chapter 03: Timeline */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--stack);
+    }
+    .tl-step {
+      font-size: 2.1rem;
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      color: rgba(61, 219, 180, 0.85);
+      line-height: 1;
+      margin-bottom: 18px;
+    }
+
+    /* Chapter 04: Closing Grid + FAQ */
+    .closing-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(28px, 4vw, 56px);
+      align-items: start;
+    }
+    .owner-details {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: grid;
+      gap: 8px;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+    .owner-details strong { color: #ffffff; font-weight: 600; }
+
+    .faq-compact { display: grid; gap: 12px; }
+    .faq-item {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 20px 24px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .faq-item summary {
+      cursor: pointer;
+      list-style: none;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+";
+      color: var(--mint);
+      font-size: 1.3rem;
+      font-weight: 300;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(5, 8, 8, 0.86);
+      backdrop-filter: blur(16px);
+      padding: 40px 0 48px;
+    }
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 var(--margin);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .footer-brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(61, 219, 180, 0.25);
+    }
+    .footer-meta { font-size: 0.9rem; color: var(--muted); }
+    .preview-note {
+      font-size: var(--label);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--mint);
+      margin-top: 8px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      align-items: center;
+    }
+    .footer-links a:hover { color: var(--mint); }
+
+    /* Reveal transitions */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 780ms var(--ease-out), transform 780ms var(--ease-out);
+    }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .problem-stack, .timeline { grid-template-columns: repeat(2, 1fr); }
+      .closing-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav { padding: 7px 8px 7px 12px; gap: 10px; }
+      .brand-link img { height: 22px; max-width: 142px; }
+      .nav-cta { min-height: 38px; padding: 0 14px; font-size: 0.8rem; }
+      .problem-stack, .service-showcase, .timeline { grid-template-columns: 1fr; }
+      .hero-bottom-meta { flex-direction: column; align-items: flex-start; }
+      .actions { width: 100%; }
+      .btn-primary, .btn-ghost { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
+
+  <!-- Fixed Cinematic 3D Light-Span Stage -->
+  <div class="stage-fixed" aria-hidden="true">
+    <canvas id="bridge-canvas"></canvas>
+    <svg class="fallback-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="v3Glow" cx="66%" cy="50%" r="42%">
+          <stop offset="0%" stop-color="#3DDBB4" stop-opacity="0.38"/>
+          <stop offset="50%" stop-color="#00A3C4" stop-opacity="0.16"/>
+          <stop offset="100%" stop-color="#060A09" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="1440" height="900" fill="#060A09"/>
+      <rect width="1440" height="900" fill="url(#v3Glow)"/>
+      <path d="M 520 560 C 680 310, 960 280, 1220 480" fill="none" stroke="#00A3C4" stroke-width="2.5" stroke-dasharray="4 10"/>
+      <path d="M 540 580 C 740 420, 990 390, 1220 480" fill="none" stroke="#3DDBB4" stroke-width="3" stroke-dasharray="3 8"/>
+      <circle cx="960" cy="440" r="140" fill="none" stroke="#3DDBB4" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="2 9"/>
+    </svg>
+    <div class="horizon-glow"></div>
+    <div class="stage-vignette"></div>
+  </div>
+
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand-link" href="#hero" aria-label="Bridgepoint Solutions Home">
+        <img src="assets/logo-horizontal.png" alt="Bridgepoint Solutions" width="520" height="83" />
+      </a>
+      <div class="nav-links">
+        <a href="#problem">01 Gap</a>
+        <a href="#services">02 Services</a>
+        <a href="#how">03 Process</a>
+        <a href="#contact">04 Garrett</a>
+      </div>
+      <a class="nav-cta" href="mailto:hello@bridgeps.info?subject=Free%20AI%20visibility%20check">Free AI Check</a>
+    </nav>
+  </header>
+
+  <div class="page-layer">
+    <section class="hero" id="hero" data-chapter="0">
+      <div class="hero-top-meta">
+        <span class="micro-label"><span class="micro-dot"></span>Spokane · Liberty Lake · Coeur d'Alene</span>
+        <span class="micro-label">Owner-Run Practice · Direct to Garrett</span>
+      </div>
+
+      <div class="hero-main">
+        <div class="eyebrow-pill micro-label">Concept 03 · V3 Morphing Light-Stream</div>
+        <h1>Built to be found.<br /><span class="grad">Ready to answer.</span></h1>
+        <p class="hero-sub">
+          An owner-run practice in Liberty Lake helping local businesses across Spokane and North Idaho get found on Google and AI, text back missed calls in seconds, and own a fast website.
+        </p>
+        <div class="actions">
+          <a class="btn-primary" href="mailto:hello@bridgeps.info?subject=Free%20AI%20visibility%20check">Request a Free AI Visibility Check</a>
+          <a class="btn-ghost" href="tel:+15097950210">Call (509) 795-0210</a>
+        </div>
+      </div>
+
+      <div class="hero-bottom-meta">
+        <a class="scroll-cue" href="#problem">Scroll the story ↓</a>
+        <span class="micro-label">PO Box 194 · Liberty Lake, WA 99019</span>
+      </div>
+    </section>
+
+    <main>
+      <section class="chapter" id="problem" data-chapter="1">
+        <div class="container">
+          <div class="chapter-head reveal">
+            <span class="chapter-label">Chapter 01 · The Gap</span>
+            <h2 class="story-headline">You're good at the work. The phone is the hard part.</h2>
+            <p class="story-lead">
+              Most local businesses don't lose work because of the quality of their work. They lose it in the gaps between customers.
+            </p>
+          </div>
+
+          <div class="problem-stack">
+            <article class="glass-card reveal">
+              <span class="row-idx">01 / Calls</span>
+              <h3>Missed calls go to the next business</h3>
+              <p>Someone who needs a plumber, electrician, roofer, or cleaner calls down the list until someone picks up. A voicemail rarely wins that race.</p>
+            </article>
+            <article class="glass-card reveal">
+              <span class="row-idx">02 / Follow-Up</span>
+              <h3>Inquiries slip on busy days</h3>
+              <p>Web forms and callbacks wait until evening — or until they're forgotten while you're out on a job.</p>
+            </article>
+            <article class="glass-card reveal">
+              <span class="row-idx">03 / Visibility</span>
+              <h3>Great work, thin online presence</h3>
+              <p>Happy customers would leave a Google review, and search tools like Google or ChatGPT would verify your business — if the website, profile, and listings were clear.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="services" data-chapter="2">
+        <div class="container">
+          <div class="chapter-head reveal">
+            <span class="chapter-label">Chapter 02 · What We Do</span>
+            <h2 class="story-headline">Four practical pieces. Set up and run for you.</h2>
+            <p class="story-lead">
+              Start with the one piece you need most, or combine them. We work with local businesses and home-service trades across Spokane and North Idaho (excluding dental offices).
+            </p>
+          </div>
+
+          <div class="service-showcase">
+            <article class="glass-card showcase-card reveal">
+              <div>
+                <div class="showcase-num">01 · Lead Capture</div>
+                <h3>More Calls</h3>
+                <p>Missed-call text-back within seconds in your business name, same-day follow-up, a simple lead pipeline, and Google review requests after jobs — with an optional AI receptionist. Keep your current number.</p>
+              </div>
+              <a class="showcase-link" href="https://bridgeps.info/more-calls-for-trades/">Explore More Calls →</a>
+            </article>
+
+            <article class="glass-card showcase-card reveal">
+              <div>
+                <div class="showcase-num">02 · Search &amp; AI</div>
+                <h3>Get Found on Google &amp; AI</h3>
+                <p>An AI visibility audit, a clear website, an accurate Google Business Profile, consistent public listings, and honest review requests — with optional upkeep and no guaranteed rankings or AI mentions.</p>
+              </div>
+              <a class="showcase-link" href="https://bridgeps.info/how-to-get-recommended-by-chatgpt/">Explore Google &amp; AI Visibility →</a>
+            </article>
+
+            <article class="glass-card showcase-card reveal">
+              <div>
+                <div class="showcase-num">03 · Web Design</div>
+                <h3>Straightforward Websites</h3>
+                <p>A fast, phone-first site that clearly names your services and the cities you serve. You own the website and the domain, with optional month-to-month help for updates.</p>
+              </div>
+              <a class="showcase-link" href="https://bridgeps.info/websites/">Explore Websites →</a>
+            </article>
+
+            <article class="glass-card showcase-card reveal">
+              <div>
+                <div class="showcase-num">04 · Launching Soon</div>
+                <h3>New Business Online Setup</h3>
+                <p>Opening soon or just opened? We set up your website, Google Business Profile, missed-call text-back, and review requests properly from the start.</p>
+              </div>
+              <a class="showcase-link" href="https://bridgeps.info/new-business-setup/">Explore New Business Setup →</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="how" data-chapter="3">
+        <div class="container">
+          <div class="chapter-head reveal">
+            <span class="chapter-label">Chapter 03 · How It Works</span>
+            <h2 class="story-headline">Live in days, without taking you off the job.</h2>
+            <p class="story-lead">
+              No new software for you or your team to learn. We handle the setup and test everything on our own phones first.
+            </p>
+          </div>
+
+          <div class="timeline">
+            <article class="glass-card reveal">
+              <div class="tl-step">01</div>
+              <h3>Free AI visibility check</h3>
+              <p>We review how your business shows up on Google and AI tools, talk through where calls slip today, and tell you honestly if Bridgepoint is a fit.</p>
+            </article>
+            <article class="glass-card reveal">
+              <div class="tl-step">02</div>
+              <h3>Approve the wording</h3>
+              <p>You sign a simple one-page agreement and approve every text and email that goes out with your business name on it.</p>
+            </article>
+            <article class="glass-card reveal">
+              <div class="tl-step">03</div>
+              <h3>We set everything up</h3>
+              <p>Your website, Google Business Profile, lead follow-ups, and review requests go live after full testing on our own phones.</p>
+            </article>
+            <article class="glass-card reveal">
+              <div class="tl-step">04</div>
+              <h3>Runs while you work</h3>
+              <p>Unanswered calls get texted back within seconds, happy customers get a polite Google review link, and you get a plain-English monthly summary.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="contact" data-chapter="4">
+        <div class="container">
+          <div class="closing-grid">
+            <div class="reveal">
+              <span class="chapter-label">Chapter 04 · Start Simple</span>
+              <h2 class="story-headline">Talk to Garrett, not a call center.</h2>
+              <p class="story-lead" style="margin-bottom: 28px;">
+                When you reach out, you talk directly to Garrett Garner, the owner. Request your free AI visibility check by email or call directly — if a service isn't a fit for your business, I'll say so.
+              </p>
+              <div class="actions">
+                <a class="btn-primary" href="mailto:hello@bridgeps.info?subject=Free%20AI%20visibility%20check">Free AI Visibility Check</a>
+                <a class="btn-ghost" href="tel:+15097950210">Call (509) 795-0210</a>
+              </div>
+              <div class="owner-details">
+                <div><strong>Serving:</strong> Spokane, Spokane Valley, Liberty Lake, Post Falls, Coeur d'Alene &amp; Hayden</div>
+                <div><strong>Direct email:</strong> <a href="mailto:hello@bridgeps.info" style="color:var(--mint);">hello@bridgeps.info</a></div>
+                <div><strong>Mailing address:</strong> PO Box 194, Liberty Lake, WA 99019</div>
+              </div>
+            </div>
+
+            <div class="faq-compact reveal" aria-label="Common questions">
+              <details class="faq-item" open>
+                <summary>Can you guarantee Google or ChatGPT rankings?</summary>
+                <p>No. Nobody can honestly promise a ranking or an AI mention. We build the verified foundation — a clear website, accurate Google Business Profile, consistent listings, and honest reviews.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Do I keep my phone number and own my website?</summary>
+                <p>Yes. You keep your current phone number, and any website and domain we build stay in your name.</p>
+              </details>
+              <details class="faq-item">
+                <summary>What kinds of businesses do you work with?</summary>
+                <p>Local businesses and home-service trades of all kinds across Spokane and North Idaho — plumbers, electricians, HVAC, roofers, landscapers, cleaners, shops, and studios. The only businesses we don't work with are dental offices.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/icon.png" alt="Bridgepoint Solutions glowing bridge icon" width="38" height="38" />
+            <div class="footer-meta">
+              <strong style="color:#fff;">Bridgepoint Solutions LLC</strong><br />
+              <span>PO Box 194, Liberty Lake, WA 99019</span>
+            </div>
+          </div>
+          <div class="preview-note">Preview concept for Bridgepoint Solutions LLC, not the live site.</div>
+        </div>
+        <div class="footer-links">
+          <a href="tel:+15097950210">(509) 795-0210</a>
+          <a href="mailto:hello@bridgeps.info?subject=Free%20AI%20visibility%20check">hello@bridgeps.info</a>
+          <a href="https://www.instagram.com/bridgepoint.local/" rel="noopener">Instagram</a>
+          <span>© 2026 Bridgepoint Solutions LLC</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Scroll progress bar, reveal animations, active nav chapter
+    const progressEl = document.getElementById('progress-bar');
+    const navAnchors = Array.from(document.querySelectorAll('.nav-links a'));
+    const sections = Array.from(document.querySelectorAll('section[id]'));
+
+    function updateProgress() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      progressEl.style.width = (p * 100).toFixed(2) + '%';
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    const revObs = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          revObs.unobserve(e.target);
+        }
+      }
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => revObs.observe(el));
+
+    const secObs = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          const id = e.target.id;
+          navAnchors.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+        }
+      }
+    }, { threshold: 0.35 });
+    sections.forEach((s) => secObs.observe(s));
+  </script>
+
+  <script type="module">
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      document.body.classList.add('use-static-fallback');
+    } else {
+      try {
+        const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+        const canvas = document.getElementById('bridge-canvas');
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+        const small = window.innerWidth < 820;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.45 : 1.75));
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.22;
+
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x060a09, 0.042);
+
+        const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0.2, 1.6, 10.8);
+
+        const root = new THREE.Group();
+        scene.add(root);
+
+        // Reflective Obsidian Floor + Underglow
+        const floor = new THREE.Mesh(
+          new THREE.PlaneGeometry(48, 48),
+          new THREE.MeshStandardMaterial({ color: 0x050908, metalness: 0.88, roughness: 0.22 })
+        );
+        floor.rotation.x = -Math.PI / 2;
+        floor.position.y = -2.25;
+        root.add(floor);
+
+        const grid = new THREE.GridHelper(30, 30, 0x0d3834, 0x091a18);
+        grid.position.y = -2.24;
+        grid.material.opacity = 0.3;
+        grid.material.transparent = true;
+        root.add(grid);
+
+        function makeDotTex(inner, mid) {
+          const c = document.createElement('canvas');
+          c.width = 128; c.height = 128;
+          const ctx = c.getContext('2d');
+          const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+          g.addColorStop(0, inner);
+          g.addColorStop(0.35, mid);
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 128, 128);
+          return new THREE.CanvasTexture(c);
+        }
+
+        const underGlow = new THREE.Mesh(
+          new THREE.PlaneGeometry(15, 11),
+          new THREE.MeshBasicMaterial({
+            map: makeDotTex('rgba(61,219,180,0.44)', 'rgba(0,163,196,0.14)'),
+            transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
+          })
+        );
+        underGlow.rotation.x = -Math.PI / 2;
+        underGlow.position.set(2.2, -2.22, 0);
+        root.add(underGlow);
+
+        const streamGroup = new THREE.Group();
+        root.add(streamGroup);
+
+        // 5 Morphing 3D Target Shapes for the Particle Light-Stream
+        const N = small ? 900 : 1800;
+        const shapes = Array.from({ length: 5 }, () => new Float32Array(N * 3));
+        const colors = new Float32Array(N * 3);
+        const curPos = new Float32Array(N * 3);
+
+        const cMint = new THREE.Color(0x3ddbb4);
+        const cTeal = new THREE.Color(0x00a3c4);
+        const cWhite = new THREE.Color(0xd8fff6);
+        const tmpCol = new THREE.Color();
+
+        for (let i = 0; i < N; i++) {
+          const u = i / N;
+          const phi = Math.acos(1 - 2 * ((i + 0.5) / N));
+          const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+
+          // Vertex color gradient across the stream
+          tmpCol.copy(cTeal).lerp(cMint, u);
+          if (i % 13 === 0) tmpCol.lerp(cWhite, 0.65);
+          colors[i * 3] = tmpCol.r; colors[i * 3 + 1] = tmpCol.g; colors[i * 3 + 2] = tmpCol.b;
+
+          // Shape 0 (Hero): Sweeping Bridgepoint Arch + Deck Ribbon
+          {
+            const t = (i % 600) / 600;
+            const band = Math.floor(i / (N / 3));
+            const x = (t - 0.5) * 8.4;
+            const y = band === 0
+              ? Math.sin(t * Math.PI) * 2.45 - 0.45
+              : band === 1
+                ? Math.sin(t * Math.PI) * 0.45 - 0.95
+                : (Math.sin(t * Math.PI) * 2.45 - 0.45) * ((i % 19) / 19) + (Math.sin(t * Math.PI) * 0.45 - 0.95) * (1 - (i % 19) / 19);
+            const z = Math.sin(t * Math.PI * 3 + i * 0.1) * 0.36;
+            shapes[0][i * 3] = x; shapes[0][i * 3 + 1] = y; shapes[0][i * 3 + 2] = z;
+          }
+
+          // Shape 1 (Ch 01 The Gap): Concentric Signal / Call Wave Rings
+          {
+            const ringIdx = i % 5;
+            const r = 0.65 + ringIdx * 0.68;
+            const a = u * Math.PI * 24;
+            shapes[1][i * 3] = Math.cos(a) * r;
+            shapes[1][i * 3 + 1] = Math.sin(a) * r * 0.85;
+            shapes[1][i * 3 + 2] = Math.sin(r * 2.2 - a * 0.2) * 0.45;
+          }
+
+          // Shape 2 (Ch 02 Services): Search & AI Discovery Sphere + Orbital Lens Ring
+          {
+            if (i < N * 0.68) {
+              const r = 1.95;
+              shapes[2][i * 3] = r * Math.sin(phi) * Math.cos(theta);
+              shapes[2][i * 3 + 1] = r * Math.cos(phi);
+              shapes[2][i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+            } else {
+              const a = ((i - N * 0.68) / (N * 0.32)) * Math.PI * 2;
+              const r = 2.95 + Math.sin(a * 6) * 0.08;
+              shapes[2][i * 3] = Math.cos(a) * r;
+              shapes[2][i * 3 + 1] = Math.sin(a) * r * 0.32;
+              shapes[2][i * 3 + 2] = Math.sin(a) * r * 0.92;
+            }
+          }
+
+          // Shape 3 (Ch 03 Process): Flowing Double-Helix Automation Ribbon
+          {
+            const strand = i % 2 === 0 ? 1 : -1;
+            const t = (u - 0.5) * 7.8;
+            const a = u * Math.PI * 6;
+            shapes[3][i * 3] = t;
+            shapes[3][i * 3 + 1] = Math.sin(a) * 1.45 * strand;
+            shapes[3][i * 3 + 2] = Math.cos(a) * 1.45 * strand;
+          }
+
+          // Shape 4 (Ch 04 Contact): Architectural Trust Shield / Crest
+          {
+            const layer = (i % 6) / 6;
+            const a = u * Math.PI * 2;
+            const s = 0.45 + layer * 0.55;
+            // Parametric shield silhouette
+            const sx = Math.sin(a) * 2.2 * (1 - 0.22 * Math.max(0, -Math.cos(a))) * s;
+            const sy = (Math.cos(a) * 2.45 - 0.35 * Math.pow(Math.max(0, -Math.cos(a)), 2)) * s;
+            const sz = Math.cos(layer * Math.PI) * 0.45;
+            shapes[4][i * 3] = sx; shapes[4][i * 3 + 1] = sy; shapes[4][i * 3 + 2] = sz;
+          }
+        }
+
+        // Initialize curPos
+        let scrollNorm = 0;
+        function readScroll() {
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          scrollNorm = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        }
+        window.addEventListener('scroll', readScroll, { passive: true });
+        readScroll();
+        let smoothScroll = scrollNorm;
+
+        // Pre-populate starting shape at current scroll position
+        {
+          const sc = smoothScroll * 4;
+          const i0 = Math.min(3, Math.floor(sc)), f = sc - i0;
+          const s0 = shapes[i0], s1 = shapes[i0 + 1];
+          for (let j = 0; j < N * 3; j++) curPos[j] = s0[j] + (s1[j] - s0[j]) * f;
+        }
+
+        const pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute('position', new THREE.BufferAttribute(curPos, 3));
+        pGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+        const pMat = new THREE.PointsMaterial({
+          size: small ? 0.14 : 0.125,
+          map: makeDotTex('rgba(255,255,255,1)', 'rgba(61,219,180,0.45)'),
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.9,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        });
+        const cloud = new THREE.Points(pGeo, pMat);
+        streamGroup.add(cloud);
+
+        // Subtle luminous framing ring behind the morphing cloud
+        const haloRing = new THREE.Mesh(
+          new THREE.TorusGeometry(3.15, 0.01, 10, 96),
+          new THREE.MeshBasicMaterial({ color: 0x00a3c4, transparent: true, opacity: 0.24, blending: THREE.AdditiveBlending })
+        );
+        haloRing.rotation.x = Math.PI * 0.38;
+        streamGroup.add(haloRing);
+
+        function resize() {
+          const w = window.innerWidth, h = window.innerHeight;
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          if (w < 820) { streamGroup.position.set(0, 0.75, 0); streamGroup.scale.setScalar(0.58); }
+          else { streamGroup.position.set(2.35, 0.05, 0); streamGroup.scale.setScalar(0.92); }
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        let pointerX = 0, pointerY = 0, targetPX = 0, targetPY = 0;
+        if (window.matchMedia('(pointer: fine)').matches) {
+          window.addEventListener('pointermove', (e) => {
+            targetPX = (e.clientX / window.innerWidth - 0.5) * 2;
+            targetPY = (e.clientY / window.innerHeight - 0.5) * 2;
+          }, { passive: true });
+        }
+
+        const keyframes = [
+          { pos: [0.3, 1.5, 10.8], look: [1.6, 0.1, 0],  rotY: -0.15 },
+          { pos: [-1.4, 1.2, 9.6], look: [1.7, 0.1, 0],  rotY: 0.18 },
+          { pos: [2.0, 2.0, 9.6],  look: [1.5, 0.0, 0],  rotY: -0.22 },
+          { pos: [3.2, 1.3, 9.2],  look: [1.9, 0.1, 0],  rotY: 0.14 },
+          { pos: [0.6, 1.5, 10.2], look: [1.7, 0.1, 0],  rotY: -0.12 }
+        ];
+        function lerp(a, b, t) { return a + (b - a) * t; }
+
+        let raf = 0, running = false;
+        const clock = new THREE.Clock();
+
+        function animate() {
+          if (!running) return;
+          raf = requestAnimationFrame(animate);
+          const t = clock.getElapsedTime();
+
+          smoothScroll += (scrollNorm - smoothScroll) * 0.065;
+          pointerX += (targetPX - pointerX) * 0.06;
+          pointerY += (targetPY - pointerY) * 0.06;
+
+          const scaled = smoothScroll * 4;
+          const idx = Math.min(3, Math.floor(scaled));
+          const frac = scaled - idx;
+          const easeF = frac * frac * (3 - 2 * frac);
+          const k0 = keyframes[idx], k1 = keyframes[idx + 1];
+
+          camera.position.set(
+            lerp(k0.pos[0], k1.pos[0], frac) + pointerX * 0.42,
+            lerp(k0.pos[1], k1.pos[1], frac) - pointerY * 0.25,
+            lerp(k0.pos[2], k1.pos[2], frac)
+          );
+          camera.lookAt(
+            lerp(k0.look[0], k1.look[0], frac),
+            lerp(k0.look[1], k1.look[1], frac),
+            lerp(k0.look[2], k1.look[2], frac)
+          );
+
+          const s0 = shapes[idx], s1 = shapes[idx + 1];
+          const posArr = pGeo.attributes.position.array;
+          for (let i = 0; i < N; i++) {
+            const j = i * 3;
+            const tx = s0[j] + (s1[j] - s0[j]) * easeF;
+            const ty = s0[j + 1] + (s1[j + 1] - s0[j + 1]) * easeF;
+            const tz = s0[j + 2] + (s1[j + 2] - s0[j + 2]) * easeF;
+            const wave = Math.sin(t * 1.4 + i * 0.07) * 0.045;
+            posArr[j]     += (tx + wave - posArr[j]) * 0.09;
+            posArr[j + 1] += (ty + Math.cos(t * 1.2 + i * 0.05) * 0.045 - posArr[j + 1]) * 0.09;
+            posArr[j + 2] += (tz - posArr[j + 2]) * 0.09;
+          }
+          pGeo.attributes.position.needsUpdate = true;
+
+          streamGroup.rotation.y = lerp(k0.rotY, k1.rotY, frac) + t * 0.08;
+          haloRing.rotation.z = -t * 0.16;
+          renderer.render(scene, camera);
+        }
+
+        function syncRun() {
+          const should = !document.hidden;
+          if (should && !running) { running = true; clock.start(); animate(); }
+          else if (!should && running) { running = false; cancelAnimationFrame(raf); }
+        }
+        document.addEventListener('visibilitychange', syncRun);
+        syncRun();
+      } catch (err) {
+        document.body.classList.add('use-static-fallback');
+      }
+    }
+
+  </script>
+</body>
+</html>
