@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Bridgepoint Solutions — Cinematic Option B: Daylight Editorial</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f1ec;
+      --surface: #fbfaf7;
+      --ink: #0a0f0e;
+      --muted: #52615e;
+      --line: rgba(10, 15, 14, 0.11);
+      --mint: #3ddbb4;
+      --teal: #00a3c4;
+      --teal-ink: #007791;
+      --margin: clamp(20px, 4.2vw, 48px);
+      --stack: 16px;
+      --radius: 24px;
+      --step-0: clamp(1rem, 0.95rem + 0.22vw, 1.08rem);
+      --step-2: clamp(1.85rem, 1.3rem + 2.3vw, 3.15rem);
+      --step-3: clamp(2.45rem, 1.5rem + 4.3vw, 4.85rem);
+      --label: clamp(0.68rem, 0.64rem + 0.14vw, 0.78rem);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: var(--step-0);
+      line-height: 1.6;
+      background:
+        radial-gradient(60% 35% at 50% 0%, rgba(61, 219, 180, 0.14), transparent 70%),
+        var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--teal-ink); outline-offset: 3px; border-radius: 8px; }
+
+    .editorial-it {
+      font-family: 'Fraunces', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+    .micro {
+      font-size: var(--label);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Quiet Light Nav */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 16px var(--margin);
+      background: rgba(243, 241, 236, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(10, 15, 14, 0.06);
+    }
+    .nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--ink);
+      box-shadow: 0 10px 24px -14px rgba(10, 15, 14, 0.55);
+    }
+    .brand-pill img {
+      height: 21px;
+      width: auto;
+      max-width: 146px;
+      display: block;
+      object-fit: contain;
+    }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { font-size: var(--label); text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); font-weight: 600; transition: color 200ms ease; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 200ms ease, color 200ms ease, transform 200ms ease;
+    }
+    .nav-cta:hover { background: var(--teal-ink); transform: translateY(-1px); }
+
+    /* Type-First Light Hero */
+    .hero {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: clamp(54px, 8vh, 96px) var(--margin) clamp(48px, 7vh, 84px);
+      text-align: center;
+    }
+    .hero-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: clamp(32px, 5vh, 52px);
+      flex-wrap: wrap;
+    }
+    .hero-copy { max-width: 820px; margin: 0 auto; }
+    h1 {
+      font-size: var(--step-3);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      margin-bottom: 22px;
+    }
+    h1 .teal-accent { color: var(--teal-ink); }
+    .hero-sub {
+      max-width: 56ch;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      font-size: clamp(1.02rem, 0.96rem + 0.3vw, 1.16rem);
+    }
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: clamp(46px, 7vh, 72px);
+    }
+    .btn-dark, .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 26px;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      transition: transform 220ms var(--ease), box-shadow 220ms ease, background 200ms ease;
+    }
+    .btn-dark {
+      background: var(--ink);
+      color: #ffffff;
+      box-shadow: 0 18px 40px -16px rgba(10, 15, 14, 0.48);
+    }
+    .btn-dark:hover { background: #142421; transform: translateY(-2px); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .btn-outline:hover { border-color: var(--teal-ink); transform: translateY(-2px); }
+
+    /* 3D Perspective Fan Showcase (Marcelo Playbook §1 E + §4) */
+    .fan-stage {
+      perspective: 1350px;
+      padding: 12px 0 26px;
+    }
+    .fan-track {
+      display: grid;
+      grid-template-columns: 0.85fr 1fr 1.45fr 1fr 0.85fr;
+      gap: 14px;
+      align-items: center;
+      transform-style: preserve-3d;
+    }
+    .fan-tile {
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      text-align: left;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 420ms var(--ease), box-shadow 320ms ease, border-color 240ms ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .fan-tile.side {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 60px -30px rgba(10, 15, 14, 0.18);
+    }
+    .fan-tile.pos-1 { transform: rotateY(26deg) translateZ(-55px) scale(0.92); }
+    .fan-tile.pos-2 { transform: rotateY(13deg) translateZ(-20px) scale(0.97); }
+    .fan-tile.pos-4 { transform: rotateY(-13deg) translateZ(-20px) scale(0.97); }
+    .fan-tile.pos-5 { transform: rotateY(-26deg) translateZ(-55px) scale(0.92); }
+    .fan-tile.side:hover {
+      transform: rotateY(0deg) translateZ(12px) scale(1.02);
+      border-color: rgba(0, 163, 196, 0.45);
+      z-index: 4;
+    }
+    .fan-tile.center {
+      min-height: 340px;
+      background:
+        radial-gradient(80% 70% at 50% 45%, rgba(0, 163, 196, 0.28), transparent 70%),
+        #0a0f0e;
+      color: #ffffff;
+      border: 1px solid rgba(61, 219, 180, 0.3);
+      box-shadow: 0 36px 80px -28px rgba(10, 15, 14, 0.55);
+      z-index: 3;
+      padding: 26px;
+    }
+    #mini-bridge {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .center-fallback {
+      display: none;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    body.static-b #mini-bridge { display: none; }
+    body.static-b .center-fallback { display: block; }
+    .center-overlay {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .fan-tile h3 { font-size: 1.15rem; font-weight: 600; line-height: 1.25; margin-bottom: 8px; }
+    .fan-tile.side p { font-size: 0.88rem; color: var(--muted); }
+    .fan-tile.center p { font-size: 0.92rem; color: #c4d5d1; }
+
+    /* Content Sections */
+    .section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: clamp(68px, 10vh, 114px) var(--margin);
+      border-top: 1px solid var(--line);
+    }
+    .split-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 44px;
+    }
+    h2 {
+      font-size: var(--step-2);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+    .lead { color: var(--muted); max-width: 48ch; justify-self: end; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--stack);
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(26px, 3vw, 36px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: 0 20px 50px -34px rgba(10, 15, 14, 0.16);
+      transition: transform 280ms var(--ease), border-color 220ms ease;
+    }
+    .service-card:hover { transform: translateY(-3px); border-color: rgba(0, 163, 196, 0.4); }
+    .service-card h3 { font-size: 1.35rem; font-weight: 600; margin: 10px 0; }
+    .service-card p { color: var(--muted); font-size: 0.96rem; }
+    .s-link { color: var(--teal-ink); font-weight: 700; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px; }
+    .s-link:hover { color: var(--ink); }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--stack);
+    }
+    .p-step {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .p-num { font-size: 2rem; font-weight: 300; color: var(--teal-ink); line-height: 1; margin-bottom: 14px; }
+    .p-step h3 { font-size: 1.06rem; font-weight: 600; margin-bottom: 8px; }
+    .p-step p { font-size: 0.92rem; color: var(--muted); }
+
+    /* Dark Contrast Closing Band */
+    .closing-dark {
+      background:
+        radial-gradient(60% 70% at 80% 15%, rgba(61, 219, 180, 0.16), transparent 65%),
+        var(--ink);
+      color: #ffffff;
+      border-radius: 28px;
+      padding: clamp(32px, 5vw, 56px);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: start;
+      box-shadow: 0 36px 80px -32px rgba(10, 15, 14, 0.45);
+    }
+    .closing-dark p { color: #b5c6c2; }
+    .btn-mint {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--mint), var(--teal));
+      color: #04120f;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+    .btn-ghost-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+    .faq-stack { display: grid; gap: 12px; }
+    .faq-stack details {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 18px 20px;
+    }
+    .faq-stack summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+    .faq-stack summary::-webkit-details-marker { display: none; }
+    .faq-stack summary::after { content: "+"; color: var(--mint); font-weight: 300; }
+    .faq-stack details[open] summary::after { content: "−"; }
+    .faq-stack p { margin-top: 10px; font-size: 0.92rem; color: #b5c6c2; }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px var(--margin) 52px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--line);
+    }
+    .f-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .f-brand img { width: 34px; height: 34px; border-radius: 9px; }
+    .f-links { display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.9rem; color: var(--muted); }
+    .f-links a:hover { color: var(--ink); }
+
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .fan-track { grid-template-columns: 1fr; gap: 14px; }
+      .fan-tile.pos-1, .fan-tile.pos-2, .fan-tile.pos-4, .fan-tile.pos-5 { transform: none; min-height: auto; }
+      .fan-tile.center { order: -1; min-height: 270px; }
+      .split-head, .closing-dark { grid-template-columns: 1fr; }
+      .lead { justify-self: start; }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .services-grid, .process-grid { grid-template-columns: 1fr; }
+      .btn-dark, .btn-outline, .btn-mint, .btn-ghost-dark { width: 100%; }
+      .brand-pill img { height: 18px; max-width: 124px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand-pill" href="#top" aria-label="Bridgepoint Solutions Home">
+        <img src="assets/logo-horizontal.png" alt="Bridgepoint Solutions" width="520" height="83" />
+      </a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#process">How It Works</a>
+        <a href="#contact">Talk to Garrett</a>
+      </div>
+      <a class="nav-cta" href="mailto:hello@bridgeps.info?subject=Free%20AI%20visibility%20check">Free AI Check</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-meta-row">
+      <span class="micro">Option B · Daylight Editorial</span>
+      <span class="micro">Spokane · Liberty Lake · Coeur d'Alene</span>
+    </div>
+
+    <div class="hero-copy">
+      <h1>Clear visibility.<br /><span class="editorial-it teal-accent">Every call answered.</span></h1>
+      <p class="hero-sub">
+        An owner-run Liberty Lake practice helping local businesses and home-service trades get found on Google and AI, text back missed calls in seconds, and own a fast website.
+      </p>
+      <div class="actions">
+        <a class="btn-dark" href="mailto:hello@bridgeps.info?subject=Free%20AI%20visibility%20check">Request a Free AI Visibility Check</a>
+        <a class="btn-outline" href="tel:+15097950210">Call (509) 795-0210</a>
+      </div>
+    </div>
+
+    <div class="fan-stage" aria-label="Bridgepoint four core capabilities">
+      <div class="fan-track">
+        <article class="fan-tile side pos-1">
+          <span class="micro" style="color:var(--teal-ink);">01 / Calls</span>
+          <div>
+            <h3>Missed-Call Text-Back</h3>
+            <p>Replies in your business name within seconds so callers don't move down the list.</p>
+          </div>
+        </article>
+
+        <article class="fan-tile side pos-2">
+          <span class="micro" style="color:var(--teal-ink);">02 / Search &amp; AI</span>
+          <div>
+            <h3>Google &amp; AI Visibility</h3>
+            <p>Verified business profile, clear service pages, and consistent local listings.</p>
+          </div>
+        </article>
+
+        <article class="fan-tile center">
+          <canvas id="mini-bridge" aria-hidden="true"></canvas>
+          <svg class="center-fallback" viewBox="0 0 420 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 30 230 Q 170 95 360 185" fill="none" stroke="#00A3C4" stroke-width="2.5"/>
+            <path d="M 30 230 Q 200 225 360 185" fill="none" stroke="#3DDBB4" stroke-width="2.5"/>
+            <circle cx="360" cy="185" r="7" fill="#FFFFFF"/>
+          </svg>
+          <div class="center-overlay">
+            <span class="micro" style="color:var(--mint);">Bridgepoint Solutions</span>
+            <div>
+              <h3 style="font-size:1.35rem;color:#fff;margin-bottom:8px;">Built for Spokane &amp; North Idaho owners.</h3>
+              <p>Start with a free AI visibility check. Direct to Garrett Garner — no call centers, no long-term lock-ins.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="fan-tile side pos-4">
+          <span class="micro" style="color:var(--teal-ink);">03 / Websites</span>
+          <div>
+            <h3>Phone-First Websites</h3>
+            <p>Fast, clean sites naming your services and cities. You own the site and domain.</p>
+          </div>
+        </article>
+
+        <article class="fan-tile side pos-5">
+          <span class="micro" style="color:var(--teal-ink);">04 / Launch</span>
+          <div>
+            <h3>New Business Setup</h3>
+            <p>Website, Google profile, text-back, and review requests built right from day one.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="section" id="services">
+      <div class="split-head">
+        <div>
+          <span class="micro" style="color:var(--teal-ink);display:block;margin-bottom:10px;">01 · Services</span>
+          <h2>Four practical pieces.<br /><span class="editorial-it">Set up and run for you.</span></h2>
+        </div>
+        <p class="lead">Pick the piece you need most, or combine them. We serve local businesses and home-service trades across Spokane and North Idaho (excluding dental offices).</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card">
+          <div>
+            <span class="micro" style="color:var(--teal-ink);">01 · Lead Capture</span>
+            <h3>More Calls</h3>
+            <p>Missed-call text-back within seconds in your business name, same-day follow-up, a simple lead pipeline, and Google review requests after jobs — with an optional AI receptionist. Keep your current number.</p>
+          </div>
+          <a class="s-link" href="https://bridgeps.info/more-calls-for-trades/">Explore More Calls →</a>
+        </article>
+
+        <article class="service-card">
+          <div>
+            <span class="micro" style="color:var(--teal-ink);">02 · Search &amp; AI</span>
+            <h3>Get Found on Google &amp; AI</h3>
+            <p>An AI visibility audit, a clear website, an accurate Google Business Profile, consistent public listings, and honest review requests — with optional upkeep and no guaranteed rankings or AI mentions.</p>
+          </div>
+          <a class="s-link" href="https://bridgeps.info/how-to-get-recommended-by-chatgpt/">Explore Google &amp; AI Visibility →</a>
+        </article>
+
+        <article class="service-card">
+          <div>
+            <span class="micro" style="color:var(--teal-ink);">03 · Web Design</span>
+            <h3>Straightforward Websites</h3>
+            <p>A fast, phone-first site that clearly names your services and the cities you serve. You own the website and the domain, with optional month-to-month help for updates.</p>
+          </div>
+          <a class="s-link" href="https://bridgeps.info/websites/">Explore Websites →</a>
+        </article>
+
+        <article class="service-card">
+          <div>
+            <span class="micro" style="color:var(--teal-ink);">04 · Launching Soon</span>
+            <h3>New Business Online Setup</h3>
+            <p>Opening soon or just opened? We set up your website, Google Business Profile, missed-call text-back, and review requests properly from the start.</p>
+          </div>
+          <a class="s-link" href="https://bridgeps.info/new-business-setup/">Explore New Business Setup →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="split-head">
+        <div>
+          <span class="micro" style="color:var(--teal-ink);display:block;margin-bottom:10px;">02 · Process</span>
+          <h2>Live in days, without <span class="editorial-it">taking you off the job.</span></h2>
+        </div>
+        <p class="lead">No new software to learn. We test every message and page on our own phones before anything goes live.</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="p-step">
+          <div class="p-num">01</div>
+          <h3>Free AI visibility check</h3>
+          <p>We look at how Google and AI tools describe your business today and spot where calls slip.</p>
+        </div>
+        <div class="p-step">
+          <div class="p-num">02</div>
+          <h3>Approve the wording</h3>
+          <p>One-page agreement. You approve every text and email that goes out in your business name.</p>
+        </div>
+        <div class="p-step">
+          <div class="p-num">03</div>
+          <h3>Full setup &amp; testing</h3>
+          <p>Your website, Google Business Profile, follow-ups, and review links go live cleanly.</p>
+        </div>
+        <div class="p-step">
+          <div class="p-num">04</div>
+          <h3>Runs while you work</h3>
+          <p>Missed calls get texted back in seconds, with a plain-English monthly summary from Garrett.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" style="border-top:none;padding-top:20px;">
+      <div class="closing-dark">
+        <div>
+          <span class="micro" style="color:var(--mint);display:block;margin-bottom:12px;">03 · Start Simple</span>
+          <h2 style="color:#fff;margin-bottom:16px;">Talk to Garrett, <span class="editorial-it" style="color:var(--mint);">not a call center.</span></h2>
+          <p style="margin-bottom:26px;">Email for a free AI visibility check or call directly. If Bridgepoint isn't a good fit, I'll say so honestly.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px;">
+            <a class="btn-mint" href="mailto:hello@bridgeps.info?subject=Free%20AI%20visibility%20check">Free AI Visibility Check</a>
+            <a class="btn-ghost-dark" href="tel:+15097950210">Call (509) 795-0210</a>
+          </div>
+          <div class="micro" style="color:#9eb0ac;">PO Box 194, Liberty Lake, WA 99019 · Spokane &amp; North Idaho</div>
+        </div>
+
+        <div class="faq-stack" aria-label="Common questions">
+          <details open>
+            <summary>Can you guarantee Google or ChatGPT rankings?</summary>
+            <p>No. Nobody can honestly promise a ranking or AI mention. We build the verified foundation — a clear website, accurate Google Business Profile, consistent listings, and honest reviews.</p>
+          </details>
+          <details>
+            <summary>Do I keep my phone number and own my website?</summary>
+            <p>Yes. You keep your current phone number, and any website and domain we build stay in your name.</p>
+          </details>
+          <details>
+            <summary>What kinds of businesses do you work with?</summary>
+            <p>Local businesses and home-service trades across Spokane, Spokane Valley, Liberty Lake, Post Falls, Coeur d'Alene, and Hayden (excluding dental offices).</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <div class="f-brand">
+        <img src="assets/icon.png" alt="Bridgepoint Solutions icon" width="34" height="34" />
+        <div>
+          <strong>Bridgepoint Solutions LLC</strong><br />
+          <span style="font-size:0.9rem;color:var(--muted);">PO Box 194, Liberty Lake, WA 99019</span>
+        </div>
+      </div>
+      <div class="micro" style="color:var(--teal-ink);">Preview concept for Bridgepoint Solutions LLC, not the live site.</div>
+    </div>
+    <div class="f-links">
+      <a href="tel:+15097950210">(509) 795-0210</a>
+      <a href="mailto:hello@bridgeps.info?subject=Free%20AI%20visibility%20check">hello@bridgeps.info</a>
+      <span>© 2026 Bridgepoint Solutions LLC</span>
+    </div>
+  </footer>
+
+  <script type="module">
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      document.body.classList.add('static-b');
+    } else {
+      try {
+        const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+        const canvas = document.getElementById('mini-bridge');
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 40);
+        camera.position.set(0, 0.8, 7.2);
+
+        const group = new THREE.Group();
+        scene.add(group);
+
+        const upper = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-3.1, -0.45, 0),
+          new THREE.Vector3(-0.9, 0.95, 0),
+          new THREE.Vector3(1.2, 1.35, 0),
+          new THREE.Vector3(2.8, 0.18, 0)
+        ]);
+        const lower = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-3.1, -0.45, 0),
+          new THREE.Vector3(-0.4, -0.42, 0),
+          new THREE.Vector3(1.5, -0.18, 0),
+          new THREE.Vector3(2.8, 0.18, 0)
+        ]);
+
+        group.add(new THREE.Mesh(new THREE.TubeGeometry(upper, 48, 0.045, 8, false), new THREE.MeshBasicMaterial({ color: 0x00c8eb })));
+        group.add(new THREE.Mesh(new THREE.TubeGeometry(lower, 48, 0.048, 8, false), new THREE.MeshBasicMaterial({ color: 0x3ddbb4 })));
+
+        const cMat = new THREE.MeshBasicMaterial({ color: 0x3ddbb4, transparent: true, opacity: 0.42 });
+        for (let i = 2; i < 18; i++) {
+          const t = i / 19;
+          const a = upper.getPoint(t), b = lower.getPoint(t);
+          const len = a.distanceTo(b);
+          const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, len, 4), cMat);
+          cyl.position.copy(a).add(b).multiplyScalar(0.5);
+          cyl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), a.clone().sub(b).normalize());
+          group.add(cyl);
+        }
+
+        const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 16), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+        beacon.position.set(2.8, 0.18, 0);
+        group.add(beacon);
+
+        const pulses = [];
+        for (let i = 0; i < 6; i++) {
+          const m = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), new THREE.MeshBasicMaterial({ color: 0xa6ffea }));
+          group.add(m);
+          pulses.push({ m, curve: i % 2 ? upper : lower, off: i / 6 });
+        }
+
+        function resize() {
+          const w = canvas.clientWidth || 360, h = canvas.clientHeight || 340;
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        let visible = true, running = false, raf = 0;
+        const clock = new THREE.Clock();
+        new IntersectionObserver((es) => { visible = es[0].isIntersecting; sync(); }, { threshold: 0.05 }).observe(canvas.parentElement);
+        document.addEventListener('visibilitychange', sync);
+
+        function tick() {
+          if (!running) return;
+          raf = requestAnimationFrame(tick);
+          const t = clock.getElapsedTime();
+          group.rotation.y = Math.sin(t * 0.45) * 0.18;
+          group.position.y = 0.2 + Math.sin(t * 0.8) * 0.06;
+          for (const p of pulses) {
+            const u = (t * 0.18 + p.off) % 1;
+            p.m.position.copy(p.curve.getPoint(u));
+          }
+          renderer.render(scene, camera);
+        }
+        function sync() {
+          const should = visible && !document.hidden;
+          if (should && !running) { running = true; clock.start(); tick(); }
+          else if (!should && running) { running = false; cancelAnimationFrame(raf); }
+        }
+        sync();
+      } catch {
+        document.body.classList.add('static-b');
+      }
+    }
+  </script>
+</body>
+</html>
