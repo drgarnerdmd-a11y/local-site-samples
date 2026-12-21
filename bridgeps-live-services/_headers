@@ -1,0 +1,14 @@
+# Cloudflare Pages / Netlify security + caching headers (ignored by GitHub Pages)
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+/assets/*
+  Cache-Control: public, max-age=604800
+
+# Keep the pages.dev copies of the site out of search results. Custom domains are not affected.
+https://bridgepoint-solutions.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.bridgepoint-solutions.pages.dev/*
+  X-Robots-Tag: noindex

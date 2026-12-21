@@ -1,0 +1,7 @@
+# Old Wix page URLs and the former single-offer homepage paths.
+# The previous homepage offer now lives at /more-calls-for-trades/.
+/home        /             301
+/contact     /#contact     301
+/pricing     /more-calls-for-trades/#pricing  301
+/services    /         301
+/about       /         301
