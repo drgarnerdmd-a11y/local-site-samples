@@ -1,0 +1,49 @@
+/* Services clarity (Dec 20, 2026): hero actions and the services detail section on the homepage.
+   Visual only beyond the copy changes in index.html. Uses the existing brand colors. */
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}
+.hero-check-note{margin:14px 0 0;max-width:60ch;color:#B8C2C0;text-align:left}
+.hero-offers{list-style:none;counter-reset:offer;margin:4px 0 18px;padding:0;display:grid;gap:8px;max-width:62ch}
+.hero-offers li{counter-increment:offer;margin:0}
+.hero-offers a{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:10px 14px 10px 44px;position:relative;border:1px solid rgba(61,219,180,.28);border-radius:12px;background:rgba(10,15,14,.45);color:#D4E4E0;text-decoration:none;font-size:.98rem;line-height:1.4}
+.hero-offers a::before{content:counter(offer,decimal-leading-zero);position:absolute;left:14px;top:10px;font-weight:800;color:#3DDBB4;font-size:.9rem}
+.hero-offers a:hover,.hero-offers a:focus-visible{border-color:rgba(61,219,180,.7)}
+.hero-offers span{font-weight:800;color:#fff}
+#services{scroll-margin-top:130px}
+.svc-detail .section-head p{text-align:left}
+.chooser-intro{max-width:760px}
+
+.svc-detail .section-head{max-width:720px;margin-bottom:8px}
+.svc-row{display:grid;grid-template-columns:72px 1fr;gap:8px 24px;padding:40px 0;border-top:1px solid rgba(61,219,180,.18)}
+.svc-row:first-of-type{border-top:0}
+.svc-num{font-size:1.05rem;font-weight:800;letter-spacing:.08em;color:var(--mint,#3DDBB4);margin:6px 0 0;font-variant-numeric:tabular-nums}
+.svc-body h3{font-size:clamp(1.45rem,2.6vw,1.9rem);margin:0 0 10px;letter-spacing:-.01em}
+.svc-lead{font-size:1.08rem;max-width:62ch;margin:0 0 18px}
+.svc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;list-style:none;padding:0;margin:0 0 18px}
+.svc-list li{margin:0}
+.svc-note{max-width:66ch;margin:0 0 16px;color:#B8C2C0}
+.svc-link{font-weight:700;color:var(--glacier,#3DDBB4);text-decoration:none}
+.svc-link:hover{text-decoration:underline}
+.svc-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:4px}
+.guide-hero .hero-actions{margin-top:24px}
+@media (max-width:820px){
+  .svc-row{grid-template-columns:1fr;gap:4px;padding:30px 0}
+  .svc-num{margin:0}
+  .svc-list{grid-template-columns:1fr}
+  .hero-actions .btn,.svc-actions .btn{width:100%}
+  .hero-offers a{font-size:.94rem}
+}
+
+/* v3: the Core pricing area now has a single card; center it. */
+.pricing:not(.pricing-3){grid-template-columns:minmax(0,460px);justify-content:center}
+
+/* v3: shortened Get found sections and collapsed full guide. */
+.svc-ai-short{grid-template-columns:1fr;max-width:62ch}
+.guide-short{padding:44px 0 8px}
+.guide-short h2{font-size:clamp(1.35rem,2.6vw,1.8rem);margin:0 0 18px;letter-spacing:-.01em;line-height:1.25}
+.guide-short .svc-note{margin-bottom:0}
+#contact{scroll-margin-top:130px}
+.guide-more{padding:36px 0 0}
+.guide-more>summary{max-width:760px;margin:0 auto;cursor:pointer;font-weight:800;color:#3DDBB4;padding:16px 18px;border:1px solid rgba(61,219,180,.35);border-radius:12px;list-style-position:inside}
+.guide-more>summary:hover{border-color:rgba(61,219,180,.7)}
+.guide-more .guide-body{padding-top:8px}
+@media (max-width:820px){.guide-more>summary{margin:0 20px}.guide-short{padding:32px 0 4px}}
